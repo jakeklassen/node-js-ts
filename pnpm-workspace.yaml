@@ -2,3 +2,9 @@
 # minutes) as a supply-chain cooldown. This was previously pnpm's implicit
 # default; set explicitly so the policy is visible and version-independent.
 minimumReleaseAge: 1440
+
+# Dependencies' install scripts don't run unless listed here, and in CI an
+# unlisted one fails the install. esbuild (via @hono/cli) gets its binary from a
+# platform package; its postinstall only verifies it, so it is denied.
+allowBuilds:
+  esbuild: false
