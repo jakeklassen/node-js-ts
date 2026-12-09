@@ -10,9 +10,6 @@ export interface Point {
   readonly type?: ValueOf<typeof PointType>;
 }
 
-/**
- * Sum a list of points
- */
 export const sumPoints = (...points: readonly Point[]) =>
   points.reduce((sum, point) => ({ x: sum.x + point.x, y: sum.y + point.y }), {
     x: 0,

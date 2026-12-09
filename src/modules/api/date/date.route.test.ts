@@ -23,8 +23,8 @@ void describe("/api/:date", function () {
     const response = await client.api[":date"].$get({ param: { date } });
     const body = await response.json();
 
-    // `/api/:date` answers with a date payload or an error, so Hono infers a
-    // union; narrowing here fails loudly instead of asserting on `undefined`.
+    // The response type is a union with the error payload; narrow it so a
+    // failure is reported as such rather than as `undefined` fields.
     if ("error" in body) throw new Error(`unexpected error: ${body.error}`);
 
     expect(response.status).toBe(200);
