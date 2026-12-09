@@ -93,7 +93,7 @@ Handlers are written with Hono v5's `defineHandler()` from `hono/handler`, which
 serializes a returned object as JSON and keeps its type for the client. (It is
 marked experimental upstream, so its API may still change.) A handler defined
 outside the app can't infer the path it will be mounted on, so a handler that
-reads params annotates `c` with it, e.g. `Context<BlankEnv, "/:date">`. Pass the
+reads parameters annotates its `context` with it, e.g. `Context<BlankEnv, "/:date">`. Pass the
 path that way, not as a type argument: explicit type arguments turn off
 inference of the return type, and the client then sees `unknown`.
 

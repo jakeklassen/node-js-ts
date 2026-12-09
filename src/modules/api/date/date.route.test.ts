@@ -6,7 +6,7 @@ import { describe, it } from "node:test";
 const client = testClient(build());
 
 void describe("/api", function () {
-  void it("should use current date if date param is not provided", async () => {
+  void it("should use current date if no date parameter is given", async () => {
     const response = await client.api.$get();
     const body = await response.json();
 

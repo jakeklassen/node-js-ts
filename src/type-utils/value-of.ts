@@ -1,1 +1,1 @@
-export type ValueOf<T, K extends keyof T = keyof T> = T[K];
+export type ValueOf<Type, Key extends keyof Type = keyof Type> = Type[Key];

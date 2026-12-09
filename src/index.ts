@@ -5,14 +5,14 @@ import getPort from "get-port";
 const app = build({ logger: true });
 
 // An empty PORT counts as unset: pick a free port.
-const portEnv = process.env.PORT;
+const portFromEnvironment = process.env.PORT;
 const port =
-  portEnv !== undefined && portEnv !== ""
-    ? Math.trunc(Number(portEnv))
+  portFromEnvironment !== undefined && portFromEnvironment !== ""
+    ? Math.trunc(Number(portFromEnvironment))
     : await getPort();
 
-serve({ fetch: app.fetch, port }, (info) => {
-  console.log(`Server listening on http://localhost:${info.port} 🚀`);
+serve({ fetch: app.fetch, port }, (address) => {
+  console.log(`Server listening on http://localhost:${address.port} 🚀`);
 });
 
 // Hono CLI loads this file's default export (`hono diff` can't be pointed at

@@ -7,6 +7,32 @@
     "pedantic": "warn"
   },
   "rules": {
+    // Names are words, not abbreviations: `context`, not `c` or `ctx`. `x` and
+    // `y` are exempt because they are the names of coordinates. `param` is not
+    // denied because Hono's client takes `{ param: ... }` and this rule also
+    // checks object keys.
+    "id-length": ["error", { "exceptions": ["x", "y"] }],
+    "id-denylist": [
+      "error",
+      "arr",
+      "cb",
+      "cfg",
+      "ctx",
+      "env",
+      "err",
+      "evt",
+      "fn",
+      "idx",
+      "msg",
+      "num",
+      "obj",
+      "opts",
+      "req",
+      "res",
+      "str",
+      "tmp",
+      "val"
+    ],
     "no-unused-vars": [
       "error",
       {
