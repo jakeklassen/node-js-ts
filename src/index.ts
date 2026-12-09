@@ -15,3 +15,8 @@ const port =
 serve({ fetch: app.fetch, port }, (info) => {
   console.log(`Server listening on http://localhost:${info.port} 🚀`);
 });
+
+// Hono CLI loads this file's default export, and some commands (`hono diff`)
+// can't be pointed elsewhere. Under the CLI `serve()` doesn't listen, and this
+// re-export hands it the logger-free app so logs don't mix into its JSON.
+export { default } from "#app/app.ts";

@@ -16,11 +16,12 @@
     "format:check": "pnpm oxfmt --check"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.6",
+    "@hono/node-server": "^2.1.11",
     "get-port": "^7.2.0",
-    "hono": "^4.13.17"
+    "hono": "^5.0.0"
   },
   "devDependencies": {
+    "@hono/cli": "^1.0.0",
     "@types/node": "^26.5.1",
     "expect": "^30.4.1",
     "nodemon": "3.1.14",

@@ -89,6 +89,36 @@ chaining so Hono can infer their response types. That inference is what makes
 `testClient` fully typed in the tests — registering routes as separate statements
 erases it.
 
+Handlers are written with Hono v5's `defineHandler()` from `hono/handler`, which
+serializes a returned object as JSON and keeps its type for the client. (It is
+marked experimental upstream, so its API may still change.) A handler defined
+outside the app can't infer the path it will be mounted on, so a handler that
+reads params annotates `c` with it, e.g. `Context<BlankEnv, "/:date">`. Pass the
+path that way, not as a type argument: explicit type arguments turn off
+inference of the return type, and the client then sees `unknown`.
+
+## Hono CLI
+
+`@hono/cli` loads the app directly, with no server, and prints JSON. It reads
+the default export of `src/index.ts` (some commands, like `diff`, can't be
+pointed at another file). That export is the app from `src/app.ts`, built
+without the logger so request logs don't mix into the CLI's output; the CLI
+also swaps `serve()` for one that doesn't listen.
+
+```sh
+pnpm exec hono routes
+pnpm exec hono request /api/2015-12-25
+pnpm exec hono batch - # several requests, each with an `expect`
+```
+
+`hono diff` (compare GET responses against the last commit) runs, but only
+covers `/api`, which returns the current time and so always differs; it never
+calls `/api/:date`, so it can't confirm a refactor is safe here.
+
+`AGENTS.md` (pulled into `CLAUDE.md`) tells coding agents to check their work
+this way. The section between the `hono-cli` markers is managed by
+`pnpm exec hono agent-init`.
+
 ## CI
 
 `.github/workflows/nodejs.yml` installs the toolchain with `jdx/mise-action`, so

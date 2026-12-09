@@ -20,3 +20,9 @@ export const build = ({
   // typed test client depends on them.
   return app.route("/api", dateRoutes);
 };
+
+/**
+ * The app as Hono CLI loads it: the CLI only looks for a default export. The
+ * logger stays off so request logs don't land in front of the CLI's JSON output.
+ */
+export default build();
