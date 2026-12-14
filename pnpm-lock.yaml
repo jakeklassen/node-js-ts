@@ -20,7 +20,7 @@ importers:
     devDependencies:
       '@hono/cli':
         specifier: ^1.0.0
-        version: 1.0.0(@types/node@26.6.12)
+        version: 1.0.1(@types/node@26.6.12)
       '@types/node':
         specifier: ^26.5.1
         version: 26.6.12
@@ -213,8 +213,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@hono/cli@1.0.0':
-    resolution: {integrity: sha512-jmUhgD2PY5xQVhwd/EA9evfT51VmNX/PBpkNXtd4Z7bH/H4jsA6O3QPna2wOwgDyDH6sPz2qHrX8ozo07IIh6A==}
+  '@hono/cli@1.0.1':
+    resolution: {integrity: sha512-F9hCEZ64AMP2lv9s8Gw1vX6KabhD9cHpQW/b6YqU5C6gZig4axjke5fHMg0ILYc4OFxWpt50QMXdtvyR4BlfnQ==}
     engines: {node: '>=22.15.0'}
     hasBin: true
 
@@ -1094,7 +1094,7 @@ snapshots:
   '@esbuild/win32-x64@0.25.12':
     optional: true
 
-  '@hono/cli@1.0.0(@types/node@26.6.12)':
+  '@hono/cli@1.0.1(@types/node@26.6.12)':
     dependencies:
       '@bluwy/giget-core': 0.1.7
       '@inquirer/select': 5.3.2(@types/node@26.6.12)
