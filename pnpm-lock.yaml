@@ -10,13 +10,13 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: ^2.1.11
-        version: 2.1.13(hono@5.0.3)
+        version: 2.1.13(hono@5.0.4)
       get-port:
         specifier: ^7.2.0
         version: 7.2.0
       hono:
         specifier: ^5.0.0
-        version: 5.0.3
+        version: 5.0.4
     devDependencies:
       '@hono/cli':
         specifier: ^1.0.0
@@ -821,8 +821,8 @@ packages:
     resolution: {integrity: sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==}
     engines: {node: '>=8'}
 
-  hono@5.0.3:
-    resolution: {integrity: sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw==}
+  hono@5.0.4:
+    resolution: {integrity: sha512-W/f29eDpgufXaNC7fciTRv5kWzK8clsJ5a6iK2qqqFA/z+t+Px7XkzV57TTwwOPLZEi2eCzYBEePyJ/vHQQ4nQ==}
     engines: {node: '>=22.12.0'}
 
   ignore-by-default@1.0.1:
@@ -1106,13 +1106,13 @@ snapshots:
       '@inquirer/select': 5.3.2(@types/node@26.6.12)
       commander: 14.0.3
       esbuild: 0.25.12
-      hono: 5.0.3
+      hono: 5.0.4
     transitivePeerDependencies:
       - '@types/node'
 
-  '@hono/node-server@2.1.13(hono@5.0.3)':
+  '@hono/node-server@2.1.13(hono@5.0.4)':
     dependencies:
-      hono: 5.0.3
+      hono: 5.0.4
 
   '@inquirer/ansi@2.1.2': {}
 
@@ -1517,7 +1517,7 @@ snapshots:
 
   has-flag@4.0.0: {}
 
-  hono@5.0.3: {}
+  hono@5.0.4: {}
 
   ignore-by-default@1.0.1: {}
 
